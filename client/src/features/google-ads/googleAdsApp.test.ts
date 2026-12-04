@@ -1,0 +1,26 @@
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import App from "../../App";
+
+describe("composição da aplicação", () => {
+  it("renderiza a página inicial com AppShell sob GoogleAdsProvider", () => {
+    const previousLocation = Object.getOwnPropertyDescriptor(globalThis, "location");
+    Object.defineProperty(globalThis, "location", {
+      configurable: true,
+      value: { pathname: "/", search: "" },
+    });
+
+    try {
+      const markup = renderToString(createElement(App));
+      expect(markup).toContain("Ads Analytics");
+      expect(markup).toContain("Importar Google Ads");
+    } finally {
+      if (previousLocation) {
+        Object.defineProperty(globalThis, "location", previousLocation);
+      } else {
+        Reflect.deleteProperty(globalThis, "location");
+      }
+    }
+  });
+});
