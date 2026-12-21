@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import AppShell from "@/components/AppShell";
+import primalLogo from "@/assets/primal-ads-logo.jpg";
 import NotFound from "@/pages/NotFound";
 import GoogleAdsDetailPage from "@/features/google-ads/GoogleAdsDetailPage";
 import GoogleAdsPage from "@/features/google-ads/GoogleAdsPage";
@@ -11,7 +12,11 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 function GoogleAdsRoute() {
-  return <AppShell activePath="/" title="Google Ads" brand="Primal Ads Metrik"><GoogleAdsPage /></AppShell>;
+  return (
+    <AppShell activePath="/" title="Google Ads" brand="Primal Ads Metrik" logoSrc={primalLogo}>
+      <GoogleAdsPage />
+    </AppShell>
+  );
 }
 
 function DetailRoute() {

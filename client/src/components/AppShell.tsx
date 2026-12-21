@@ -17,10 +17,11 @@ interface AppShellProps {
   activePath: string;
   title: string;
   brand?: string;
+  logoSrc?: string;
   children: React.ReactNode;
 }
 
-export default function AppShell({ activePath, title, brand = "Ads Analytics", children }: AppShellProps) {
+export default function AppShell({ activePath, title, brand = "Ads Analytics", logoSrc, children }: AppShellProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const { files, isImporting, importFiles, removeFile, clearFiles } = useGoogleAdsData();
 
@@ -39,7 +40,11 @@ export default function AppShell({ activePath, title, brand = "Ads Analytics", c
     <div className="app-shell">
       <aside className="sidebar">
         <Link href="/" className="brand-lockup" aria-label={`${brand} — início`}>
-          <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+          {logoSrc ? (
+            <img className="brand-logo" src={logoSrc} alt="" width={44} height={44} />
+          ) : (
+            <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+          )}
           <span className="brand-copy">
             <strong>{brand}</strong>
             <small>Relatórios de mídia</small>
