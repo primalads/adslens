@@ -15,6 +15,9 @@ describe("composição da aplicação", () => {
       const markup = renderToString(createElement(App));
       expect(markup).toContain("Ads Analytics");
       expect(markup).toContain("Importar Google Ads");
+      expect(markup).toContain('aria-pressed="true">Marketing');
+      expect(markup).toContain("Funil de Vendas");
+      expect(markup).toContain("Funil de Distribuição");
     } finally {
       if (previousLocation) {
         Object.defineProperty(globalThis, "location", previousLocation);

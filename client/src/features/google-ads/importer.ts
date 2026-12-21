@@ -1,4 +1,5 @@
 import type * as XLSXTypes from "xlsx";
+import { DISTRIBUTION_FIELDS, NUMERIC_FIELDS } from "./types";
 import type {
   Availability,
   ColumnMap,
@@ -25,15 +26,9 @@ const FIELD_ALIASES: Record<GoogleAdsField, string[]> = {
     "valor conv",
     "valor de conversao total",
   ],
+  engagements: ["engagements", "engajamentos", "engajamento", "interacoes de engajamento"],
+  videoViews: ["trueview views", "visualizacoes trueview", "video views", "visualizacoes de video", "views", "visualizacoes"],
 };
-
-const METRIC_FIELDS: NumericField[] = [
-  "investment",
-  "impressions",
-  "clicks",
-  "conversions",
-  "conversionValue",
-];
 
 const SEGMENT_KEYS = ["male", "female", "unknown"] as const;
 type SegmentKey = (typeof SEGMENT_KEYS)[number];
@@ -240,7 +235,8 @@ function findHeaderRow(rows: unknown[][]): { index: number; columns: ColumnMap; 
     const headers = rows[index] ?? [];
     const columns = identifyColumns(headers);
     const segments = identifySegmentedColumns(headers);
-    const hasMetric = METRIC_FIELDS.some(field => supportsMetric(field, columns, segments));
+    const hasMetric = NUMERIC_FIELDS.some(field => supportsMetric(field, columns, segments))
+      || DISTRIBUTION_FIELDS.some(field => columns[field] !== undefined);
     if (hasMetric) return { index, columns, segments };
   }
   return null;
@@ -306,7 +302,7 @@ function parseVerticalSummary(rows: unknown[][], fileName: string): ParsedGoogle
   }
 
   const fields = new Set(entries.map(entry => entry.field));
-  const metricCount = METRIC_FIELDS.filter(field => fields.has(field)).length;
+  const metricCount = [...NUMERIC_FIELDS, ...DISTRIBUTION_FIELDS].filter(field => fields.has(field)).length;
   if (!fields.has("campaign") || metricCount < 2) return null;
   if (fields.size !== entries.length) {
     throw new Error("A planilha vertical contém campos repetidos e não pode ser mapeada sem ambiguidades.");
@@ -316,7 +312,7 @@ function parseVerticalSummary(rows: unknown[][], fileName: string): ParsedGoogle
   const valueFor = (field: GoogleAdsField): unknown => byField.get(field)?.value ?? null;
   const numberLocale = inferNumberLocale(entries.map(entry => entry.label));
   const available = Object.fromEntries(
-    METRIC_FIELDS.map(field => [field, fields.has(field)]),
+    NUMERIC_FIELDS.map(field => [field, fields.has(field)]),
   ) as Availability;
   const row: GoogleAdsRow = {
     campaign: getCellText(valueFor("campaign")),
@@ -326,6 +322,8 @@ function parseVerticalSummary(rows: unknown[][], fileName: string): ParsedGoogle
     clicks: parseNumber(valueFor("clicks"), numberLocale),
     conversions: parseNumber(valueFor("conversions"), numberLocale),
     conversionValue: parseNumber(valueFor("conversionValue"), numberLocale),
+    engagements: parseNumber(valueFor("engagements"), numberLocale),
+    videoViews: parseNumber(valueFor("videoViews"), numberLocale),
     available,
   };
   const columnMap = Object.fromEntries(
@@ -345,7 +343,7 @@ function parseSheetRows(rows: unknown[][], fileName: string): ParsedGoogleAdsFil
   }
 
   const available = Object.fromEntries(
-    METRIC_FIELDS.map(field => [field, supportsMetric(field, header.columns, header.segments)]),
+    NUMERIC_FIELDS.map(field => [field, supportsMetric(field, header.columns, header.segments)]),
   ) as Availability;
   const numberLocale = inferNumberLocale(rows[header.index] ?? []);
 
@@ -361,6 +359,8 @@ function parseSheetRows(rows: unknown[][], fileName: string): ParsedGoogleAdsFil
       clicks: parseMetricValue(row, "clicks", header.columns, header.segments, numberLocale),
       conversions: parseMetricValue(row, "conversions", header.columns, header.segments, numberLocale),
       conversionValue: parseMetricValue(row, "conversionValue", header.columns, header.segments, numberLocale),
+      engagements: parseNumber(getCell(row, header.columns.engagements), numberLocale),
+      videoViews: parseNumber(getCell(row, header.columns.videoViews), numberLocale),
       available,
     }));
 

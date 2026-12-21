@@ -16,6 +16,7 @@ import { downloadAnalysis, downloadCampaignCsv, downloadPerformanceImage } from 
 import type { PeriodComparison } from "./metrics";
 import type { GoogleAdsMetrics, PeriodFilter } from "./types";
 import GoogleAdsFilters from "./GoogleAdsFilters";
+import GoogleAdsFunnels from "./GoogleAdsFunnels";
 import { useGoogleAdsReport } from "./useGoogleAdsReport";
 
 interface MetricCardProps {
@@ -166,6 +167,8 @@ export default function GoogleAdsPage() {
             <span>Sem datas suficientes nos arquivos: filtros por período estão indisponíveis.</span>
           </div>
         )}
+
+        <GoogleAdsFunnels metrics={metrics} rows={filteredRows} hasFile={files.length > 0} />
 
         <section className="metrics-grid" aria-label="Indicadores do Google Ads">
           {cards.map(card => <MetricCard key={card.label} {...card} />)}

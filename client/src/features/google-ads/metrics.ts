@@ -1,4 +1,4 @@
-import type { GoogleAdsMetrics, GoogleAdsRow, PeriodFilter } from "./types";
+import type { DistributionField, GoogleAdsMetrics, GoogleAdsRow, NumericField, PeriodFilter } from "./types";
 
 export function canFilterByPeriod(rows: GoogleAdsRow[]): boolean {
   return rows.length > 0 && rows.every(row => row.date !== null);
@@ -36,9 +36,14 @@ function shiftDateKey(dateKey: string, offset: number): string {
 
 function sumField(
   rows: GoogleAdsRow[],
-  field: keyof Pick<GoogleAdsRow, "investment" | "impressions" | "clicks" | "conversions" | "conversionValue">,
+  field: NumericField,
 ): number | null {
   if (rows.length === 0 || rows.some(row => !row.available[field] || row[field] === null)) return null;
+  return rows.reduce((total, row) => total + (row[field] ?? 0), 0);
+}
+
+export function sumDistributionMetric(rows: GoogleAdsRow[], field: DistributionField): number | null {
+  if (rows.length === 0 || rows.some(row => row[field] == null)) return null;
   return rows.reduce((total, row) => total + (row[field] ?? 0), 0);
 }
 

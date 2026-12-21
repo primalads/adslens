@@ -7,7 +7,9 @@ export const NUMERIC_FIELDS = [
 ] as const;
 
 export type NumericField = (typeof NUMERIC_FIELDS)[number];
-export type GoogleAdsField = NumericField | "campaign" | "date";
+export const DISTRIBUTION_FIELDS = ["engagements", "videoViews"] as const;
+export type DistributionField = (typeof DISTRIBUTION_FIELDS)[number];
+export type GoogleAdsField = NumericField | DistributionField | "campaign" | "date";
 
 export type Availability = Record<NumericField, boolean>;
 
@@ -19,6 +21,8 @@ export interface GoogleAdsRow {
   clicks: number | null;
   conversions: number | null;
   conversionValue: number | null;
+  engagements?: number | null;
+  videoViews?: number | null;
   available: Availability;
 }
 

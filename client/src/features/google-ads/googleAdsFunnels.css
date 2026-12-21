@@ -1,0 +1,113 @@
+.google-funnels {
+  display: grid;
+  gap: 12px;
+  color: #132445;
+}
+
+.google-funnel-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.google-funnel-picker button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #dce5f4;
+  border-radius: 8px;
+  background: #fff;
+  color: #25446f;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.google-funnel-picker button[aria-pressed="true"] {
+  border-color: #164edf;
+  background: #164edf;
+  color: #fff;
+}
+
+.google-funnel-picker button:hover:not([aria-pressed="true"]) {
+  background: #edf3ff;
+}
+
+.google-funnel-picker button:focus-visible {
+  outline: 2px solid #164edf;
+  outline-offset: 2px;
+}
+
+.google-funnel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 12px;
+}
+
+.google-funnel-panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3e8f1;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.google-funnel-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.google-funnel-panel h2 svg { flex: none; color: #164edf; }
+
+.google-funnel-stages {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.google-funnel-stages li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px clamp(13px, 3vw, 26px);
+  border-radius: 5px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+  background: #10328c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.google-funnel-stages li:nth-child(2) { width: 94%; background: #205bd7; }
+.google-funnel-stages li:nth-child(3) { width: 88%; background: #83baff; color: #082154; }
+.google-funnel-stages li:nth-child(4) { width: 82%; background: #ffda24; color: #082154; }
+.google-funnel-stages strong { font-size: clamp(15px, 2.2vw, 22px); font-variant-numeric: tabular-nums; }
+
+.google-funnel-indicators { margin: 0; }
+.google-funnel-indicators > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 39px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f6;
+  color: #475c80;
+  font-size: 13px;
+}
+
+.google-funnel-indicators dd { margin: 0; color: #132445; font-weight: 700; font-variant-numeric: tabular-nums; }
+.google-funnel-note { margin: 12px 0 0; color: #475c80; font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .google-funnel-grid { grid-template-columns: 1fr; }
+  .google-funnel-picker button { flex: 1; padding-inline: 8px; }
+}

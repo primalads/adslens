@@ -7,6 +7,7 @@ import {
   compareWithPreviousPeriod,
   filterGoogleAdsRows,
   groupByCampaign,
+  sumDistributionMetric,
 } from "./metrics";
 import type { GoogleAdsRow } from "./types";
 
@@ -53,6 +54,20 @@ function row(overrides: Partial<GoogleAdsRow> = {}): GoogleAdsRow {
 }
 
 describe("importação Google Ads", () => {
+  it("lê engajamentos e visualizações TrueView sem misturar cliques ou visualizações de 75%", async () => {
+    const csv = [
+      "Campanha,Cliques,Engajamentos,Visualizações TrueView,Vídeo reproduzido até 75%",
+      "Video A,20,7,4,25%",
+      "Video B,40,0,0,50%",
+    ].join("\n");
+    const { rows } = await parseGoogleAdsFile(fakeFile("video.csv", bufferFromText(csv)));
+
+    expect(sumDistributionMetric(rows, "engagements")).toBe(7);
+    expect(sumDistributionMetric(rows, "videoViews")).toBe(4);
+    expect(sumDistributionMetric([rows[1]], "engagements")).toBe(0);
+    expect(sumDistributionMetric([...rows, row({ clicks: 10 })], "videoViews")).toBeNull();
+  });
+
   it("lê CSV em português, preserva acentos de campanha e interpreta números pt-BR", async () => {
     const csv = [
       "Campanha;Data;Custo;Impressões;Cliques;Conversões;Todas as conversões;Valor de conversão",
