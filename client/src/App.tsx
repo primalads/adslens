@@ -11,7 +11,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 function GoogleAdsRoute() {
-  return <AppShell activePath="/" title="Google Ads"><GoogleAdsPage /></AppShell>;
+  return <AppShell activePath="/" title="Google Ads" brand="Primal Ads Metrik"><GoogleAdsPage /></AppShell>;
 }
 
 function DetailRoute() {

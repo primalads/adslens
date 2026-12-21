@@ -4,7 +4,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { useGoogleAdsData } from "@/features/google-ads/GoogleAdsContext";
 
@@ -16,12 +16,17 @@ const navigation = [
 interface AppShellProps {
   activePath: string;
   title: string;
+  brand?: string;
   children: React.ReactNode;
 }
 
-export default function AppShell({ activePath, title, children }: AppShellProps) {
+export default function AppShell({ activePath, title, brand = "Ads Analytics", children }: AppShellProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const { files, isImporting, importFiles, removeFile, clearFiles } = useGoogleAdsData();
+
+  useEffect(() => {
+    document.title = `${brand} · Google Ads`;
+  }, [brand]);
 
   async function onSelectFiles(event: React.ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget;
@@ -33,10 +38,10 @@ export default function AppShell({ activePath, title, children }: AppShellProps)
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <Link href="/" className="brand-lockup" aria-label="Ads Analytics — início">
+        <Link href="/" className="brand-lockup" aria-label={`${brand} — início`}>
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
           <span className="brand-copy">
-            <strong>Ads Analytics</strong>
+            <strong>{brand}</strong>
             <small>Relatórios de mídia</small>
           </span>
         </Link>
