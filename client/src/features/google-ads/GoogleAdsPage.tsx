@@ -42,6 +42,8 @@ export default function GoogleAdsPage() {
     setPeriod,
     campaign,
     setCampaign,
+    clientName,
+    setClientName,
     allRows,
     hasDateFilter,
     campaigns,
@@ -103,6 +105,18 @@ export default function GoogleAdsPage() {
           </span>
           <span className="source-only">Dados isolados</span>
         </section>
+
+        <label className="report-client">
+          <span>Nome da conta ou cliente</span>
+          <input
+            type="text"
+            value={clientName}
+            onChange={event => setClientName(event.currentTarget.value)}
+            placeholder="Digite o nome"
+            maxLength={120}
+            autoComplete="off"
+          />
+        </label>
 
         {!hasDateFilter && files.length > 0 && (
           <div className="notice-inline">

@@ -14,6 +14,8 @@ interface GoogleAdsContextValue {
   setPeriod: React.Dispatch<React.SetStateAction<PeriodFilter>>;
   campaign: string;
   setCampaign: React.Dispatch<React.SetStateAction<string>>;
+  clientName: string;
+  setClientName: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const GoogleAdsContext = createContext<GoogleAdsContextValue | null>(null);
@@ -24,6 +26,7 @@ export function GoogleAdsProvider({ children }: { children: React.ReactNode }) {
   const [importError, setImportError] = useState<string | null>(null);
   const [period, setPeriod] = useState<PeriodFilter>("all");
   const [campaign, setCampaign] = useState("all");
+  const [clientName, setClientName] = useState("");
 
   async function importFiles(selectedFiles: File[]) {
     setImportError(null);
@@ -58,7 +61,9 @@ export function GoogleAdsProvider({ children }: { children: React.ReactNode }) {
     setPeriod,
     campaign,
     setCampaign,
-  }), [files, isImporting, importError, period, campaign]);
+    clientName,
+    setClientName,
+  }), [files, isImporting, importError, period, campaign, clientName]);
 
   return <GoogleAdsContext.Provider value={value}>{children}</GoogleAdsContext.Provider>;
 }
