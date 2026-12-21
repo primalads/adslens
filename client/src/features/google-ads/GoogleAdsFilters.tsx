@@ -9,6 +9,7 @@ interface GoogleAdsFiltersProps {
   setCampaign: Dispatch<SetStateAction<string>>;
   hasDateFilter: boolean;
   campaigns: string[];
+  compact?: boolean;
 }
 
 export default function GoogleAdsFilters({
@@ -18,13 +19,16 @@ export default function GoogleAdsFilters({
   setCampaign,
   hasDateFilter,
   campaigns,
+  compact = false,
 }: GoogleAdsFiltersProps) {
   return (
-    <section className="filter-bar" aria-label="Filtros do relatório Google Ads">
-      <div className="filter-intro">
-        <span className="filter-icon"><CalendarDays size={16} /></span>
-        <span>Filtrar relatório</span>
-      </div>
+    <section className={compact ? "filter-bar-compact" : "filter-bar"} aria-label="Filtros do relatório Google Ads">
+      {!compact && (
+        <div className="filter-intro">
+          <span className="filter-icon"><CalendarDays size={16} /></span>
+          <span>Filtrar relatório</span>
+        </div>
+      )}
       <label className="filter-control">
         <span>Período</span>
         <select value={period} onChange={event => setPeriod(event.currentTarget.value as PeriodFilter)}>

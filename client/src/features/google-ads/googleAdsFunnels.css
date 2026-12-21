@@ -5,6 +5,22 @@
   color: var(--ink);
 }
 
+.google-funnel-toolbar {
+  display: grid;
+  align-items: end;
+  gap: 9px 14px;
+}
+
+.filter-bar-compact {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-bar-compact .filter-control { min-width: 0; }
+.filter-bar-compact select { background: var(--surface); }
+
 .google-funnel-picker {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -154,5 +170,7 @@
 .google-funnel-note { margin: 12px 0 0; color: #475c80; font-size: 12px; line-height: 1.5; }
 
 @container ads-funnel (min-width: 680px) {
+  .google-funnel-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .filter-bar-compact { justify-self: end; width: min(100%, 440px); }
   .google-funnel-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }

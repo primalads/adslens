@@ -1,6 +1,7 @@
 import { BarChart3, Eye, Filter, MousePointer2, Target, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { sumDistributionMetric } from "./metrics";
 import type { GoogleAdsMetrics, GoogleAdsRow } from "./types";
 import "./googleAdsFunnels.css";
@@ -90,28 +91,32 @@ interface GoogleAdsFunnelsProps {
   metrics: GoogleAdsMetrics;
   rows: GoogleAdsRow[];
   hasFile: boolean;
+  filters: ReactNode;
 }
 
-export default function GoogleAdsFunnels({ metrics, rows, hasFile }: GoogleAdsFunnelsProps) {
+export default function GoogleAdsFunnels({ metrics, rows, hasFile, filters }: GoogleAdsFunnelsProps) {
   const [mode, setMode] = useState<FunnelMode>("marketing");
   const title = FUNNEL_MODES.find(([key]) => key === mode)?.[2];
   const { stages, indicators, note } = getFunnel(mode, metrics, rows);
 
   return (
     <section className="google-funnels" aria-labelledby="google-funnel-title">
-      <nav className="google-funnel-picker" aria-label="Selecionar funil">
-        {FUNNEL_MODES.map(([key, label, fullLabel]) => (
-          <button
-            key={key}
-            type="button"
-            aria-label={fullLabel}
-            aria-pressed={key === mode}
-            onClick={() => setMode(key)}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+      <div className="google-funnel-toolbar">
+        <nav className="google-funnel-picker" aria-label="Selecionar funil">
+          {FUNNEL_MODES.map(([key, label, fullLabel]) => (
+            <button
+              key={key}
+              type="button"
+              aria-label={fullLabel}
+              aria-pressed={key === mode}
+              onClick={() => setMode(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        {filters}
+      </div>
       <div className="google-funnel-grid">
         <article className="google-funnel-panel">
           <h2 id="google-funnel-title"><Filter size={18} aria-hidden="true" />{title}</h2>

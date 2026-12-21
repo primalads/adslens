@@ -1,6 +1,5 @@
 import {
   ArrowDownToLine,
-  BarChart3,
   CircleHelp,
   MousePointerClick,
 } from "lucide-react";
@@ -44,7 +43,6 @@ export default function GoogleAdsPage() {
     setCampaign,
     clientName,
     setClientName,
-    allRows,
     hasDateFilter,
     campaigns,
     filteredRows,
@@ -68,15 +66,6 @@ export default function GoogleAdsPage() {
 
   return (
     <div className="google-ads-page">
-      <GoogleAdsFilters
-        period={period}
-        setPeriod={setPeriod}
-        campaign={campaign}
-        setCampaign={setCampaign}
-        hasDateFilter={hasDateFilter}
-        campaigns={campaigns}
-      />
-
       {importError && (
         <div className="alert alert-error" role="alert">
           <span>{importError}</span>
@@ -91,21 +80,6 @@ export default function GoogleAdsPage() {
       )}
 
       <div className="report-capture" ref={captureRef}>
-        <section className="source-strip">
-          <div className="source-mark"><BarChart3 size={17} /></div>
-          <div className="source-copy">
-            <span className="source-label">Fonte do relatório</span>
-            <strong>Google Ads</strong>
-          </div>
-          <span className="source-separator" />
-          <span className="source-status">
-            {files.length === 0
-              ? "Aguardando arquivo do Google Ads"
-              : `${files.length} ${files.length === 1 ? "arquivo" : "arquivos"} · ${allRows.length} linhas`}
-          </span>
-          <span className="source-only">Dados isolados</span>
-        </section>
-
         <label className="report-client">
           <span>Nome da conta ou cliente</span>
           <input
@@ -118,14 +92,29 @@ export default function GoogleAdsPage() {
           />
         </label>
 
+        <GoogleAdsFunnels
+          metrics={metrics}
+          rows={filteredRows}
+          hasFile={files.length > 0}
+          filters={
+            <GoogleAdsFilters
+              compact
+              period={period}
+              setPeriod={setPeriod}
+              campaign={campaign}
+              setCampaign={setCampaign}
+              hasDateFilter={hasDateFilter}
+              campaigns={campaigns}
+            />
+          }
+        />
+
         {!hasDateFilter && files.length > 0 && (
           <div className="notice-inline">
             <CircleHelp size={15} />
             <span>Sem datas suficientes nos arquivos: filtros por período estão indisponíveis.</span>
           </div>
         )}
-
-        <GoogleAdsFunnels metrics={metrics} rows={filteredRows} hasFile={files.length > 0} />
 
         <section className="campaign-section">
           <div className="section-heading">
