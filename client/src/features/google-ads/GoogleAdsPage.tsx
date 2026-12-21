@@ -1,51 +1,15 @@
 import {
-  Activity,
   ArrowDownToLine,
-  BadgeDollarSign,
   BarChart3,
   CircleHelp,
-  MousePointer2,
   MousePointerClick,
-  Percent,
-  Target,
-  Wallet,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { downloadAnalysis, downloadCampaignCsv, downloadPerformanceImage } from "./exports";
-import type { PeriodComparison } from "./metrics";
-import type { GoogleAdsMetrics, PeriodFilter } from "./types";
+import type { PeriodFilter } from "./types";
 import GoogleAdsFilters from "./GoogleAdsFilters";
 import GoogleAdsFunnels from "./GoogleAdsFunnels";
 import { useGoogleAdsReport } from "./useGoogleAdsReport";
-
-interface MetricCardProps {
-  label: string;
-  value: string;
-  note: string;
-  icon: LucideIcon;
-  accent?: boolean;
-  comparisonChange?: number;
-  comparisonLabel?: string;
-}
-
-function MetricCard({ label, value, note, icon: Icon, accent = false, comparisonChange, comparisonLabel }: MetricCardProps) {
-  return (
-    <article className={`metric-card${accent ? " metric-card-accent" : ""}`}>
-      <div className="metric-card-head">
-        <span>{label}</span>
-        <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-      </div>
-      <strong className="metric-value">{value}</strong>
-      <p className="metric-note">{note}</p>
-      {comparisonChange !== undefined && comparisonLabel && (
-        <p className="metric-comparison">
-          {new Intl.NumberFormat("pt-BR", { style: "percent", signDisplay: "always", maximumFractionDigits: 1 }).format(comparisonChange)} {comparisonLabel}
-        </p>
-      )}
-    </article>
-  );
-}
 
 function formatNumber(value: number | null, digits = 2): string {
   if (value === null || !Number.isFinite(value)) return "—";
@@ -59,24 +23,6 @@ function formatPercent(value: number | null): string {
 
 function formatRoas(value: number | null): string {
   return value === null || !Number.isFinite(value) ? "—" : `${formatNumber(value)}×`;
-}
-
-function metricsToCards(metrics: GoogleAdsMetrics, comparison: PeriodComparison | null): MetricCardProps[] {
-  const comparisonFor = (key: keyof GoogleAdsMetrics): Pick<MetricCardProps, "comparisonChange" | "comparisonLabel"> => {
-    const change = comparison?.changes[key];
-    if (!comparison || change === null || change === undefined) return {};
-    return { comparisonChange: change, comparisonLabel: comparison.label };
-  };
-  return [
-    { label: "Investimento", value: formatNumber(metrics.investment), note: "Conforme os dados do arquivo", icon: Wallet, accent: true, ...comparisonFor("investment") },
-    { label: "Impressões", value: formatNumber(metrics.impressions, 0), note: "Exibições registradas", icon: Activity, ...comparisonFor("impressions") },
-    { label: "Cliques", value: formatNumber(metrics.clicks, 0), note: "Cliques registrados", icon: MousePointer2, ...comparisonFor("clicks") },
-    { label: "CTR", value: formatPercent(metrics.ctr), note: "Cliques ÷ impressões", icon: Percent, ...comparisonFor("ctr") },
-    { label: "CPC médio", value: formatNumber(metrics.averageCpc), note: "Investimento ÷ cliques", icon: MousePointerClick, ...comparisonFor("averageCpc") },
-    { label: "Conversões", value: formatNumber(metrics.conversions), note: "Coluna Conversões do relatório", icon: Target, ...comparisonFor("conversions") },
-    { label: "Custo por conversão", value: formatNumber(metrics.costPerConversion), note: "Investimento ÷ conversões", icon: BadgeDollarSign, ...comparisonFor("costPerConversion") },
-    { label: "ROAS", value: formatRoas(metrics.roas), note: "Valor de conversão ÷ investimento", icon: BarChart3, accent: true, ...comparisonFor("roas") },
-  ];
 }
 
 function periodLabel(period: PeriodFilter): string {
@@ -101,13 +47,11 @@ export default function GoogleAdsPage() {
     campaigns,
     filteredRows,
     metrics,
-    comparison,
     campaignRows,
   } = useGoogleAdsReport();
   const [exportError, setExportError] = useState<string | null>(null);
   const captureRef = useRef<HTMLDivElement>(null);
 
-  const cards = metricsToCards(metrics, comparison);
   const hasData = files.length > 0 && filteredRows.length > 0;
 
   async function exportImage() {
@@ -168,10 +112,6 @@ export default function GoogleAdsPage() {
         )}
 
         <GoogleAdsFunnels metrics={metrics} rows={filteredRows} hasFile={files.length > 0} />
-
-        <section className="metrics-grid" aria-label="Indicadores do Google Ads">
-          {cards.map(card => <MetricCard key={card.label} {...card} />)}
-        </section>
 
         <section className="campaign-section">
           <div className="section-heading">

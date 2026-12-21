@@ -3,7 +3,6 @@ import { useGoogleAdsData } from "./GoogleAdsContext";
 import {
   canFilterByPeriod,
   calculateMetrics,
-  compareWithPreviousPeriod,
   filterGoogleAdsRows,
   groupByCampaign,
 } from "./metrics";
@@ -31,10 +30,6 @@ export function useGoogleAdsReport() {
     [allRows, period, campaign],
   );
   const metrics = useMemo(() => calculateMetrics(filteredRows), [filteredRows]);
-  const comparison = useMemo(
-    () => compareWithPreviousPeriod(allRows, period, campaign),
-    [allRows, period, campaign],
-  );
   const campaignRows = useMemo(() => groupByCampaign(filteredRows), [filteredRows]);
 
   return {
@@ -44,7 +39,6 @@ export function useGoogleAdsReport() {
     campaigns,
     filteredRows,
     metrics,
-    comparison,
     campaignRows,
   };
 }
