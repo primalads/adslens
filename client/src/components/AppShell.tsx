@@ -1,4 +1,5 @@
 import {
+  ChevronDown,
   FileSpreadsheet,
   ListFilter,
   Upload,
@@ -69,6 +70,35 @@ export default function AppShell({ activePath, title, brand = "Ads Analytics", l
             })}
           </nav>
 
+          {files.length > 0 && (
+            <details className="header-files">
+              <summary className="header-files-toggle">
+                Arquivos ({files.length})
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              <section className="active-files" aria-label="Arquivos importados">
+                <div className="active-files-heading">
+                  <strong>Arquivos importados</strong>
+                  <button type="button" className="text-action" onClick={clearFiles}>Limpar arquivos</button>
+                </div>
+                <ul className="file-list">
+                  {files.map((file, index) => (
+                    <li key={`${file.fileName}-${index}`}>
+                      <FileSpreadsheet size={14} aria-hidden="true" />
+                      <span title={file.fileName}>{file.fileName}</span>
+                      <button
+                        type="button"
+                        className="remove-file"
+                        onClick={() => removeFile(index)}
+                        aria-label={`Remover ${file.fileName}`}
+                      ><X size={13} /></button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </details>
+          )}
+
           <div className="header-import">
             <input
               ref={inputRef}
@@ -95,28 +125,6 @@ export default function AppShell({ activePath, title, brand = "Ads Analytics", l
 
       <main className="workspace-main">
         <h1 className="visually-hidden">{title}</h1>
-        {files.length > 0 && (
-          <section className="active-files" aria-label="Arquivos importados">
-            <div className="active-files-heading">
-              <strong>Arquivos importados</strong>
-              <button type="button" className="text-action" onClick={clearFiles}>Limpar arquivos</button>
-            </div>
-            <ul className="file-list">
-              {files.map((file, index) => (
-                <li key={`${file.fileName}-${index}`}>
-                  <FileSpreadsheet size={14} aria-hidden="true" />
-                  <span title={file.fileName}>{file.fileName}</span>
-                  <button
-                    type="button"
-                    className="remove-file"
-                    onClick={() => removeFile(index)}
-                    aria-label={`Remover ${file.fileName}`}
-                  ><X size={13} /></button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         {children}
       </main>
     </div>
