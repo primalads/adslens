@@ -25,14 +25,13 @@ interface MetricCardProps {
   note: string;
   icon: LucideIcon;
   accent?: boolean;
-  wide?: boolean;
   comparisonChange?: number;
   comparisonLabel?: string;
 }
 
-function MetricCard({ label, value, note, icon: Icon, accent = false, wide = false, comparisonChange, comparisonLabel }: MetricCardProps) {
+function MetricCard({ label, value, note, icon: Icon, accent = false, comparisonChange, comparisonLabel }: MetricCardProps) {
   return (
-    <article className={`metric-card${wide ? " metric-card-wide" : ""}${accent ? " metric-card-accent" : ""}`}>
+    <article className={`metric-card${accent ? " metric-card-accent" : ""}`}>
       <div className="metric-card-head">
         <span>{label}</span>
         <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
@@ -69,14 +68,14 @@ function metricsToCards(metrics: GoogleAdsMetrics, comparison: PeriodComparison 
     return { comparisonChange: change, comparisonLabel: comparison.label };
   };
   return [
-    { label: "Investimento", value: formatNumber(metrics.investment), note: "Conforme os dados do arquivo", icon: Wallet, accent: true, wide: true, ...comparisonFor("investment") },
+    { label: "Investimento", value: formatNumber(metrics.investment), note: "Conforme os dados do arquivo", icon: Wallet, accent: true, ...comparisonFor("investment") },
     { label: "Impressões", value: formatNumber(metrics.impressions, 0), note: "Exibições registradas", icon: Activity, ...comparisonFor("impressions") },
     { label: "Cliques", value: formatNumber(metrics.clicks, 0), note: "Cliques registrados", icon: MousePointer2, ...comparisonFor("clicks") },
-    { label: "CTR", value: formatPercent(metrics.ctr), note: "Cliques ÷ impressões", icon: Percent, wide: true, ...comparisonFor("ctr") },
-    { label: "CPC médio", value: formatNumber(metrics.averageCpc), note: "Investimento ÷ cliques", icon: MousePointerClick, wide: true, ...comparisonFor("averageCpc") },
+    { label: "CTR", value: formatPercent(metrics.ctr), note: "Cliques ÷ impressões", icon: Percent, ...comparisonFor("ctr") },
+    { label: "CPC médio", value: formatNumber(metrics.averageCpc), note: "Investimento ÷ cliques", icon: MousePointerClick, ...comparisonFor("averageCpc") },
     { label: "Conversões", value: formatNumber(metrics.conversions), note: "Coluna Conversões do relatório", icon: Target, ...comparisonFor("conversions") },
     { label: "Custo por conversão", value: formatNumber(metrics.costPerConversion), note: "Investimento ÷ conversões", icon: BadgeDollarSign, ...comparisonFor("costPerConversion") },
-    { label: "ROAS", value: formatRoas(metrics.roas), note: "Valor de conversão ÷ investimento", icon: BarChart3, accent: true, wide: true, ...comparisonFor("roas") },
+    { label: "ROAS", value: formatRoas(metrics.roas), note: "Valor de conversão ÷ investimento", icon: BarChart3, accent: true, ...comparisonFor("roas") },
   ];
 }
 

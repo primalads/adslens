@@ -115,21 +115,22 @@ export default function GoogleAdsFunnels({ metrics, rows, hasFile }: GoogleAdsFu
       <div className="google-funnel-grid">
         <article className="google-funnel-panel">
           <h2 id="google-funnel-title"><Filter size={18} aria-hidden="true" />{title}</h2>
-          {rows.length === 0 ? (
+          {rows.length === 0 && (
             <p className="google-funnel-note">
               {hasFile ? "Sem dados para este recorte." : "Importe um relatório do Google Ads para preencher o funil."}
             </p>
-          ) : (
-            <ol className="google-funnel-stages" aria-label="Etapas do funil">
-              {stages.map(([Icon, label, value, format]) => (
-                <li key={label}>
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{label}</span>
-                  <strong>{formatValue(value, format)}</strong>
-                </li>
-              ))}
-            </ol>
           )}
+          <ol className="google-funnel-stages" aria-label="Etapas do funil">
+            {stages.map(([Icon, label, value, format]) => (
+              <li key={label}>
+                <span className="google-funnel-stage-label">
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{label}</span>
+                </span>
+                <strong>{formatValue(value, format)}</strong>
+              </li>
+            ))}
+          </ol>
         </article>
         <article className="google-funnel-panel">
           <h2><BarChart3 size={18} aria-hidden="true" />Indicadores do funil</h2>
