@@ -188,7 +188,7 @@ export default function GoogleAdsPage() {
                         <div className="table-empty">
                           <div className="empty-symbol"><MousePointerClick size={19} /></div>
                           <strong>{files.length === 0 ? "Nenhum relatório importado" : "Sem dados para estes filtros"}</strong>
-                          <span>{files.length === 0 ? "Use “Importar Google Ads” na barra lateral para começar." : "Tente outro período ou campanha."}</span>
+                          <span>{files.length === 0 ? "Use “Importar Google Ads” no cabeçalho para começar." : "Tente outro período ou campanha."}</span>
                         </div>
                       </td>
                     </tr>
